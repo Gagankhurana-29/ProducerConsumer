@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  producer-consumer:
+    build: .
+    image : producer_consumer_app
+    container_name: producer_consumer_app
+    command: java ProducerConsumer
+    environment:
+      - JAVA_OPTS=-Xmx256m -Xms128m
+    stdin_open: true
+    tty: true
+
+  producer-consumer-blocking:
+    build: .
+    image : producer_consumer_blockingg_app
+    container_name: producer_consumer_blocking_app
+    command: java ProducerConsumerBlockingQueue
+    environment:
+      - JAVA_OPTS=-Xmx256m -Xms128m
+    stdin_open: true
+    tty: true
